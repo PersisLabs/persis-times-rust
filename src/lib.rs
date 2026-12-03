@@ -163,5 +163,21 @@ pub use lunar_eclipse_local_summary::*;
 pub use lunar_eclipse_service::*;
 
 // == gerhana Matahari ==
+mod solar_besselian_result;
+mod solar_eclipse_global_result;
+mod solar_eclipse_global_summary;
+mod solar_eclipse_local_result;
+mod solar_eclipse_local_summary;
+mod solar_eclipse_service;
+mod solar_eclipse_service_contacts;
+mod solar_eclipse_service_global;
+mod solar_eclipse_service_range;
+
+pub use solar_besselian_result::*;
+pub use solar_eclipse_global_result::*;
+pub use solar_eclipse_global_summary::*;
+pub use solar_eclipse_local_result::*;
+pub use solar_eclipse_local_summary::*;
+pub use solar_eclipse_service::*;
 
 // == extras ==
