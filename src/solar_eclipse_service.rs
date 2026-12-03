@@ -465,38 +465,35 @@ impl SolarEclipseService {
         let yy = (sp_mx * sp_mx + rp_mx * rp_mx - 1.0) / (2.0 * rp_mx * sp_mx);
         let zp = (rp_mx * rp_mx - sp_mx * sp_mx + 1.0) / (2.0 * rp_mx);
 
-        let bb: f64;
-        if yy < -1.0 {
-            bb = PI;
+        let bb: f64 = if yy < -1.0 {
+            PI
         } else if yy > 1.0 {
-            bb = 0.0;
+            0.0
         } else {
-            bb = yy.acos();
-        }
+            yy.acos()
+        };
 
-        let cc: f64;
-        if zp < -1.0 {
-            cc = PI;
+        let cc: f64 = if zp < -1.0 {
+            PI
         } else if zp > 1.0 {
-            cc = 0.0;
+            0.0
         } else {
-            cc = zp.acos();
-        }
+            zp.acos()
+        };
 
         let obs = ((sp_mx * sp_mx * (bb - (2.0 * bb).sin() / 2.0) + (cc - (2.0 * cc).sin() / 2.0)) / PI) * 100.0;
 
         // ===================== Jenis Gerhana =====================
-        let j_se: &str;
 
-        if mag > 0.0 && mm > l2p.abs() {
-            j_se = "GERHANA MATAHARI SEBAGIAN";
+        let j_se: &str = if mag > 0.0 && mm > l2p.abs() {
+            "GERHANA MATAHARI SEBAGIAN"
         } else if mag > 0.0 && mm < l2p.abs() && l2p < 0.0 {
-            j_se = "GERHANA MATAHARI TOTAL";
+            "GERHANA MATAHARI TOTAL"
         } else if mag > 0.0 && mm < l2p.abs() && l2p > 0.0 {
-            j_se = "GERHANA MATAHARI CINCIN";
+            "GERHANA MATAHARI CINCIN"
         } else {
-            j_se = "TIDAK TERJADI GERHANA";
-        }
+            "TIDAK TERJADI GERHANA"
+        };
 
         let mut mag3 = sp_mx;
         if j_se == "GERHANA MATAHARI SEBAGIAN" {

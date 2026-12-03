@@ -166,14 +166,14 @@ impl SolarEclipseService {
         let ha_mx = MF.modulo(MF.deg(x_mx.atan2(x2_mx)), 360.0);
 
         let calc = ha_mx - mu_mx + (0.004178 * dt);
-        let ld_mx: f64; //bujur
-        if calc > 180.0 {
-            ld_mx = calc - 360.0;
+        //bujur
+        let ld_mx: f64 = if calc > 180.0 {
+            calc - 360.0
         } else if calc < -180.0 {
-            ld_mx = calc + 360.0;
+            calc + 360.0
         } else {
-            ld_mx = calc;
-        }
+            calc
+        };
 
         // ==========================
         let l1p_mx = l1_mx - b_big * tanf1;
