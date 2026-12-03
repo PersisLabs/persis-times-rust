@@ -85,6 +85,38 @@ pub use sun_calculator::*;
 // == salat + kalender + efemeris ==
 
 // == hisab (kiblat, awal bulan, peta visibilitas) ==
+mod arah_kiblat;
+mod arah_kiblat_trig;
+mod hilal_data;
+mod hisab_awal_bulan_result;
+mod hisab_awal_bulan_service;
+mod peta_visibilitas_hilal_result;
+mod peta_visibilitas_service;
+mod qibla_daily_result;
+mod qibla_daily_shadow;
+mod qibla_event_result;
+mod qibla_moon_yearly_event;
+mod qibla_moon_yearly_result;
+mod qibla_result;
+mod qibla_service;
+mod qibla_yearly_event;
+mod qibla_yearly_result;
+
+pub use arah_kiblat::*;
+pub use hilal_data::*;
+pub use hisab_awal_bulan_result::*;
+pub use hisab_awal_bulan_service::*;
+pub use peta_visibilitas_hilal_result::*;
+pub use peta_visibilitas_service::*;
+pub use qibla_daily_result::*;
+pub use qibla_daily_shadow::*;
+pub use qibla_event_result::*;
+pub use qibla_moon_yearly_event::*;
+pub use qibla_moon_yearly_result::*;
+pub use qibla_result::*;
+pub use qibla_service::*;
+pub use qibla_yearly_event::*;
+pub use qibla_yearly_result::*;
 
 // == gerhana Bulan ==
 mod lunar_besselian_result;
