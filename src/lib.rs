@@ -38,6 +38,13 @@ pub use time_scale::*;
 // == astro (VSOP87D, ELPMPP02, nutasi) + model bersama ==
 
 // == meeus ==
+mod moon_calculator;
+mod nutation_calculator;
+mod sun_calculator;
+
+pub use moon_calculator::*;
+pub use nutation_calculator::*;
+pub use sun_calculator::*;
 
 // == salat + kalender + efemeris ==
 
