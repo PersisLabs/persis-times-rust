@@ -37,7 +37,14 @@ jobs:
       - name: clippy
         if: matrix.rust == 'stable'
         run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: rustdoc
+        if: matrix.rust == 'stable'
+        run: cargo doc --no-deps --all-features
+        env:
+          RUSTDOCFLAGS: -D warnings
       - name: Build tanpa fitur
         run: cargo build --no-default-features
       - name: Uji paritas
         run: cargo test --release
+      - name: Contoh README sinkron (output identik di semua platform)
+        run: ./scripts/readme-examples.py --check
