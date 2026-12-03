@@ -26,6 +26,7 @@ Port bahasa lain:
 - PHP [`persislabs/persis-times`](https://github.com/PersisLabs/persis-times-php)
 - Java/Kotlin [`io.github.persislabs:persis-times`](https://github.com/PersisLabs/persis-times-java)
 - Go [`github.com/PersisLabs/persis-times-go`](https://github.com/PersisLabs/persis-times-go)
+- Dart/Flutter [`persislabs_persis_times`](https://github.com/PersisLabs/persis-times-dart) (pelengkap `persis_times`: rumus tingkat aplikasi + API bertipe)
 
 ## Instalasi
 
