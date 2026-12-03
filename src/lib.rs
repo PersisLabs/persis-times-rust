@@ -83,6 +83,35 @@ pub use nutation_calculator::*;
 pub use sun_calculator::*;
 
 // == salat + kalender + efemeris ==
+mod calendar_service;
+mod ihtiyath;
+mod lokasi;
+mod lokasi2;
+mod moon_service;
+mod prayer_method;
+mod salat_daily_result;
+mod salat_harian;
+mod salat_service;
+mod salat_status;
+mod salat_value;
+mod sun_service;
+mod tanggal_sipil;
+mod waktu_salat;
+
+pub use calendar_service::*;
+pub use ihtiyath::*;
+pub use lokasi::*;
+pub use lokasi2::*;
+pub use moon_service::*;
+pub use prayer_method::*;
+pub use salat_daily_result::*;
+pub use salat_harian::*;
+pub use salat_service::*;
+pub use salat_status::*;
+pub use salat_value::*;
+pub use sun_service::*;
+pub use tanggal_sipil::*;
+pub use waktu_salat::*;
 
 // == hisab (kiblat, awal bulan, peta visibilitas) ==
 mod arah_kiblat;
