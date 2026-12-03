@@ -1,0 +1,31 @@
+name: Publish
+
+# Terbit ke crates.io saat tag vX.Y.Z didorong. Token disimpan sebagai secret repo CARGO_REGISTRY_TOKEN.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Versi tag harus sama dengan Cargo.toml
+        run: |
+          versi=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          test "v$versi" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME ≠ Cargo.toml v$versi"; exit 1; }
+      - name: Unduh fixture paritas
+        run: ./scripts/fetch-fixtures.sh
+      - name: Uji sebelum terbit
+        run: cargo test --release
+      - name: cargo publish
+        run: cargo publish
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
