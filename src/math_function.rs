@@ -176,7 +176,7 @@ impl MathFunction {
 
     /// Derajat desimal → derajat, menit, detik.
     ///
-    /// `opt_result`: "DMMSS" (default, juga ""), "DDMMSS", "DDDMMSS", "[D]", "[M]", "[S]", "D", "M", "S", "MSS",
+    /// `opt_result`: "DMMSS" (default, juga ""), "DDMMSS", "DDDMMSS", "\[D\]", "\[M\]", "\[S\]", "D", "M", "S", "MSS",
     /// "DMM", "DDMM", "DDDMM", "DD", "DDD", "MM", "MMSS", "MS", "SS", "DM", "DMS". `sdp`: jumlah desimal detik
     /// (`None` = 3). `pos_neg_sign`: "", "+/-", "B"/"BUJUR" (BT/BB), "L"/"LINTANG" (LU/LS), "LON" (E/W),
     /// "LAT" (N/S).
