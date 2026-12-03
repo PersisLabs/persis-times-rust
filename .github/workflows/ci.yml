@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: test (Rust ${{ matrix.rust }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # MSRV 1.85 + stable. Linux amd64/arm64 (glibc) dan macOS arm64 (libm Apple): f64::sin dkk. memakai libm
+        # sistem, jadi paritas diuji di beberapa libm.
+        rust: ["1.85", stable]
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ matrix.rust }}
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Unduh fixture paritas (versi + sha256 dipin di testdata/fixtures.lock.json)
+        run: ./scripts/fetch-fixtures.sh
+      - name: rustfmt
+        if: matrix.rust == 'stable'
+        run: cargo fmt --check
+      - name: clippy
+        if: matrix.rust == 'stable'
+        run: cargo clippy --all-targets --all-features -- -D warnings
+      - name: Build tanpa fitur
+        run: cargo build --no-default-features
+      - name: Uji paritas
+        run: cargo test --release
