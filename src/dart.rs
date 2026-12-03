@@ -22,6 +22,7 @@ pub(crate) fn dart_round(x: f64) -> f64 {
 }
 
 /// Dart `a ~/ b` sebagai double (dipotong ke arah nol).
+#[allow(dead_code)] // tidak dipakai port Rust, dipertahankan sesuai tabel PORTING.md
 pub(crate) fn dart_idiv(a: f64, b: f64) -> f64 {
     dart_trunc(a / b)
 }
@@ -194,6 +195,7 @@ pub(crate) fn parse_float(s: &str) -> f64 {
 }
 
 /// Dart `NaN.clamp(lo, hi)` menghasilkan hi; selain itu clamp biasa.
+#[allow(dead_code)] // tidak dipakai port Rust, dipertahankan sesuai tabel PORTING.md
 pub(crate) fn dart_clamp(x: f64, lo: f64, hi: f64) -> f64 {
     if x.is_nan() {
         return hi;
@@ -241,6 +243,7 @@ pub(crate) fn js_max(a: f64, b: f64) -> f64 {
 }
 
 /// JS `Math.sign` (±0 dan NaN dipertahankan).
+#[allow(dead_code)] // tidak dipakai port Rust, dipertahankan sesuai tabel PORTING.md
 pub(crate) fn js_sign(x: f64) -> f64 {
     if x > 0.0 {
         1.0

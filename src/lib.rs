@@ -15,9 +15,11 @@
 #![forbid(unsafe_code)]
 #![warn(missing_debug_implementations)]
 
-#[allow(dead_code)] // TODO port: hapus setelah semua modul memakai helper Dart.
 mod dart;
 mod data_store;
+mod error;
+
+pub use error::Error;
 
 // == dasar ==
 mod dynamical_time;
@@ -181,3 +183,93 @@ pub use solar_eclipse_local_summary::*;
 pub use solar_eclipse_service::*;
 
 // == extras ==
+mod contact_circle;
+mod extras_internal;
+mod fase_bulan;
+mod gerhana_bulan_peta;
+mod hari_raya;
+mod hari_raya_berikutnya;
+mod ijtimak_geo;
+mod kalender_key;
+mod kastner;
+mod kastner_calculator;
+mod kastner_input;
+mod kastner_mode;
+mod kastner_observer;
+mod kastner_optics;
+mod kastner_result;
+mod kurva_city;
+mod kurva_kriteria;
+mod kurva_meta;
+mod kurva_point;
+mod kurva_refs;
+mod kurva_visib;
+mod kurva_visib_params;
+mod kurva_visib_result;
+mod lat_batch_args;
+mod lat_row_result;
+mod moon_like;
+mod moon_phase_event;
+mod ramadan_helper;
+mod rentang_ramadan;
+mod saao_result;
+mod sun_like;
+mod sunset_time;
+mod sunset_values;
+mod tanggal_hari_raya;
+mod titik_peta;
+mod vincenty;
+mod vincenty_result;
+mod visibility_akurasi;
+mod visibility_astro;
+mod visibility_compute_params;
+mod visibility_engine;
+mod visibility_info;
+mod visibility_method;
+mod visibility_result;
+mod zona_odeh;
+
+pub use contact_circle::*;
+pub use fase_bulan::*;
+pub use gerhana_bulan_peta::*;
+pub use hari_raya::*;
+pub use hari_raya_berikutnya::*;
+pub use ijtimak_geo::*;
+pub use kalender_key::*;
+pub use kastner::*;
+pub use kastner_calculator::*;
+pub use kastner_input::*;
+pub use kastner_mode::*;
+pub use kastner_observer::*;
+pub use kastner_optics::*;
+pub use kastner_result::*;
+pub use kurva_city::*;
+pub use kurva_kriteria::*;
+pub use kurva_meta::*;
+pub use kurva_point::*;
+pub use kurva_refs::*;
+pub use kurva_visib::*;
+pub use kurva_visib_params::*;
+pub use kurva_visib_result::*;
+pub use lat_batch_args::*;
+pub use lat_row_result::*;
+pub use moon_like::*;
+pub use moon_phase_event::*;
+pub use ramadan_helper::*;
+pub use rentang_ramadan::*;
+pub use saao_result::*;
+pub use sun_like::*;
+pub use sunset_time::*;
+pub use sunset_values::*;
+pub use tanggal_hari_raya::*;
+pub use titik_peta::*;
+pub use vincenty::*;
+pub use vincenty_result::*;
+pub use visibility_akurasi::*;
+pub use visibility_astro::*;
+pub use visibility_compute_params::*;
+pub use visibility_engine::*;
+pub use visibility_info::*;
+pub use visibility_method::*;
+pub use visibility_result::*;
+pub use zona_odeh::*;
