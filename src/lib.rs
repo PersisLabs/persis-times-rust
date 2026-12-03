@@ -17,7 +17,6 @@
 
 #[allow(dead_code)] // TODO port: hapus setelah semua modul memakai helper Dart.
 mod dart;
-#[allow(dead_code)] // TODO port: hapus setelah modul astro memakai tabel.
 mod data_store;
 
 // == dasar ==
@@ -36,6 +35,43 @@ pub use tanggal_hijriah::*;
 pub use time_scale::*;
 
 // == astro (VSOP87D, ELPMPP02, nutasi) + model bersama ==
+mod eclipse_contact;
+mod eclipse_contact_global;
+mod eclipse_ephemeris;
+mod eclipse_ephemeris_body;
+mod eclipse_ephemeris_body_global;
+mod eclipse_ephemeris_global;
+mod moon_data_geo;
+mod moon_data_topo;
+mod moon_distance;
+mod moon_function;
+mod moon_latitude;
+mod moon_longitude;
+mod moon_result;
+mod nutation_and_obliquity;
+mod sun_data_geo;
+mod sun_data_topo;
+mod sun_function;
+mod sun_result;
+
+pub use eclipse_contact::*;
+pub use eclipse_contact_global::*;
+pub use eclipse_ephemeris::*;
+pub use eclipse_ephemeris_body::*;
+pub use eclipse_ephemeris_body_global::*;
+pub use eclipse_ephemeris_global::*;
+pub use moon_data_geo::*;
+pub use moon_data_topo::*;
+pub use moon_distance::*;
+pub use moon_function::*;
+pub use moon_latitude::*;
+pub use moon_longitude::*;
+pub use moon_result::*;
+pub use nutation_and_obliquity::*;
+pub use sun_data_geo::*;
+pub use sun_data_topo::*;
+pub use sun_function::*;
+pub use sun_result::*;
 
 // == meeus ==
 mod moon_calculator;
