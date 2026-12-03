@@ -87,6 +87,19 @@ pub use sun_calculator::*;
 // == hisab (kiblat, awal bulan, peta visibilitas) ==
 
 // == gerhana Bulan ==
+mod lunar_besselian_result;
+mod lunar_eclipse_global_result;
+mod lunar_eclipse_global_summary;
+mod lunar_eclipse_local_result;
+mod lunar_eclipse_local_summary;
+mod lunar_eclipse_service;
+
+pub use lunar_besselian_result::*;
+pub use lunar_eclipse_global_result::*;
+pub use lunar_eclipse_global_summary::*;
+pub use lunar_eclipse_local_result::*;
+pub use lunar_eclipse_local_summary::*;
+pub use lunar_eclipse_service::*;
 
 // == gerhana Matahari ==
 
