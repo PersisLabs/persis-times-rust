@@ -45,6 +45,10 @@ impl PrayerMethod {
     pub const MUHAMMADIYAH: PrayerMethod = bawaan("Muhammadiyah", -18.0, -18.0);
     pub const EGYPTIAN_GENERAL_AUTHORITY: PrayerMethod = bawaan("Egyptian General Authority of Survey", -19.5, -17.5);
     pub const ISLAMIC_SOCIETY_NORTH_AMERICA: PrayerMethod = bawaan("Islamic Society of North America", -18.0, -18.0);
+    /// ISNA dengan sudut ketetapannya, −15°/−15° (opt-in). Tidak termasuk [`PrayerMethod::PREDEFINED`], yang tetap
+    /// memakai entri Dart −18°/−18°.
+    pub const ISLAMIC_SOCIETY_NORTH_AMERICA_15: PrayerMethod =
+        bawaan("Islamic Society of North America (15°)", -15.0, -15.0);
     pub const MUSLIM_WORLD_LEAGUE: PrayerMethod = bawaan("Muslim World League", -18.0, -17.0);
     pub const UNIVERSITY_ISLAMIC_SCIENCE_KARACHI: PrayerMethod =
         bawaan("University of Islamic Science, Karachi", -18.0, -18.0);

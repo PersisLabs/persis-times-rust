@@ -142,10 +142,23 @@ impl QiblaService {
 
     /// Rashdul kiblat Bulan per tahun dalam rentang.
     pub fn get_rashdul_bulan_range(&mut self, tahun_awal: i32, tahun_akhir: i32, tm_zn: f64) -> QiblaMoonYearlyResult {
+        self.get_rashdul_bulan_range_opsi(tahun_awal, tahun_akhir, tm_zn, false)
+    }
+
+    /// Sama dengan [`get_rashdul_bulan_range`](Self::get_rashdul_bulan_range), dengan opsi koreksi (opt-in).
+    /// `koreksi = true` = kulminasi atas (lihat [`ArahKiblat::rashdul_qiblat_bulan_opsi`](crate::ArahKiblat::rashdul_qiblat_bulan_opsi));
+    /// `false` = identik dengan Dart.
+    pub fn get_rashdul_bulan_range_opsi(
+        &mut self,
+        tahun_awal: i32,
+        tahun_akhir: i32,
+        tm_zn: f64,
+        koreksi: bool,
+    ) -> QiblaMoonYearlyResult {
         let mut results = Vec::new();
 
         for tahun in tahun_awal..=tahun_akhir {
-            let events = self.aq.rashdul_qiblat_bulan(tahun, tm_zn);
+            let events = self.aq.rashdul_qiblat_bulan_opsi(tahun, tm_zn, koreksi);
 
             results.push(QiblaMoonYearlyEvent { tahun, events });
         }

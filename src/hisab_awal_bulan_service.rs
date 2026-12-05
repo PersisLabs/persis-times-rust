@@ -29,6 +29,28 @@ impl HisabAwalBulanService {
         tbh_hari: i32,
         opt_kriteria: i32,
     ) -> HisabAwalBulanResult {
+        self.hitung_opsi(bln_h, thn_h, g_lon, g_lat, tm_zn, elev, pres, temp, tbh_hari, opt_kriteria, false)
+    }
+
+    /// Sama dengan [`hitung`](Self::hitung), dengan opsi koreksi (opt-in).
+    ///
+    /// `koreksi_true = true`: `moon_geo.longitude_true`/`latitude_true` berisi nilai geometris (tanpa nutasi
+    /// Δψ/aberasi), sesuai Meeus bab 47. `false` = identik dengan Dart, yang mengisinya dengan nilai apparent.
+    #[allow(clippy::too_many_arguments)]
+    pub fn hitung_opsi(
+        &self,
+        bln_h: i32,
+        thn_h: i32,
+        g_lon: f64,
+        g_lat: f64,
+        tm_zn: f64,
+        elev: f64,
+        pres: f64,
+        temp: f64,
+        tbh_hari: i32,
+        opt_kriteria: i32,
+        koreksi_true: bool,
+    ) -> HisabAwalBulanResult {
         // CATATAN: parameter opt_kriteria tidak dipakai di Dart (kode awalBulanJD dikomentari).
         let _ = opt_kriteria;
         let mut mo = MoonFunction::default();
@@ -128,9 +150,11 @@ impl HisabAwalBulanService {
         // Data Bulan Geosentris
         // CATATAN: opsi "true"/"apparent" (huruf kecil) tidak cocok dengan "True"/"Appa" di MoonLongitude/MoonLatitude,
         // sehingga longitudeTrue & latitudeTrue sebenarnya bernilai apparent (cabang default) — sama dengan Dart.
-        let moon_geocentric_longitude_true = ml.moon_geocentric_longitude(sunset_jd, delta_t, "true");
+        // Opsi `koreksi_true` memakai "True" agar nilainya geometris.
+        let opt_true = if koreksi_true { "True" } else { "true" };
+        let moon_geocentric_longitude_true = ml.moon_geocentric_longitude(sunset_jd, delta_t, opt_true);
         let moon_geocentric_longitude_apparent = ml.moon_geocentric_longitude(sunset_jd, delta_t, "apparent");
-        let moon_geocentric_latitude_true = mb.moon_geocentric_latitude(sunset_jd, delta_t, "true");
+        let moon_geocentric_latitude_true = mb.moon_geocentric_latitude(sunset_jd, delta_t, opt_true);
         let moon_geocentric_latitude_apparent = mb.moon_geocentric_latitude(sunset_jd, delta_t, "apparent");
 
         let moon_geocentric_right_ascension = mo.moon_geocentric_right_ascension(sunset_jd, delta_t);

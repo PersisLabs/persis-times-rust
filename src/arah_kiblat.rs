@@ -6,6 +6,9 @@ const MF: MathFunction = MathFunction;
 const JULIAN_DAY: JulianDay = JulianDay;
 const DYNAMICAL_TIME: DynamicalTime = DynamicalTime;
 
+/// Jari-jari rata-rata Bumi (IUGG, km), bawaan [`ArahKiblat::jarak_qiblat_spherical_rata_rata`].
+pub const R_RATA_RATA_KM: f64 = 6371.0088;
+
 /// Port `ArahKiblat` Dart (`core/qibla/arah_kiblat.dart`). Arah & jarak kiblat (bola, koreksi elipsoid, Vincenty),
 /// bayangan kiblat harian, rashdul kiblat (Matahari & Bulan) dan antipoda Ka'bah.
 ///
@@ -149,6 +152,13 @@ impl ArahKiblat {
         );
 
         (6378.137 * d) / 57.2957795
+    }
+
+    /// Jarak ke Ka'bah (km) di bola dengan jari-jari `radius_km` (bawaan TypeScript: [`R_RATA_RATA_KM`],
+    /// 6.371,0088 km). [`jarak_qiblat_spherical`](Self::jarak_qiblat_spherical) memakai jari-jari ekuator
+    /// 6.378,137 km sehingga ±0,1% lebih panjang.
+    pub fn jarak_qiblat_spherical_rata_rata(&self, g_lon: f64, g_lat: f64, radius_km: f64) -> f64 {
+        (self.jarak_qiblat_spherical(g_lon, g_lat) * radius_km) / 6378.137
     }
 
     /// Jarak ke Ka'bah (km) dengan koreksi elipsoid (metode Andoyer–Lambert).
@@ -331,7 +341,21 @@ impl ArahKiblat {
 
     /// Rashdul kiblat Bulan sepanjang tahun: hari-hari ketika deklinasi Bulan saat transit di Makkah berselisih
     /// ≤ 0,5° dari lintang Ka'bah.
+    ///
+    /// Identik dengan Dart: `jdTransit` kurang 0,5 hari, sehingga waktu dan deklinasi diambil 12 jam terlalu awal
+    /// (sudut waktu Bulan di Makkah ±180°, kulminasi bawah). Lihat [`rashdul_qiblat_bulan_opsi`](Self::rashdul_qiblat_bulan_opsi).
     pub fn rashdul_qiblat_bulan(&mut self, tahun: i32, tm_zn: f64) -> Vec<QiblaEventResult> {
+        self.rashdul_qiblat_bulan_opsi(tahun, tm_zn, false)
+    }
+
+    /// Sama dengan [`rashdul_qiblat_bulan`](Self::rashdul_qiblat_bulan), dengan opsi koreksi (opt-in).
+    ///
+    /// `koreksi = true`: mencari kulminasi atas Bulan di Makkah langsung dari sudut waktu Bulan (iterasi Newton),
+    /// satu kejadian per kulminasi dalam tahun itu (UT). `false` = identik dengan Dart (kulminasi bawah).
+    pub fn rashdul_qiblat_bulan_opsi(&mut self, tahun: i32, tm_zn: f64, koreksi: bool) -> Vec<QiblaEventResult> {
+        if koreksi {
+            return self.rashdul_qiblat_bulan_koreksi(tahun, tm_zn);
+        }
         let lat_k = arah_kiblat_dms(21.0, 25.0, 21.02);
         let lon_k = arah_kiblat_dms(39.0, 49.0, 34.27);
         let tz_k = 3.0;
@@ -369,6 +393,41 @@ impl ArahKiblat {
             }
         }
 
+        results
+    }
+
+    /// Kulminasi atas Bulan di Makkah sepanjang `tahun` (UT) yang deklinasinya ≤ 0,5° dari lintang Ka'bah.
+    fn rashdul_qiblat_bulan_koreksi(&mut self, tahun: i32, tm_zn: f64) -> Vec<QiblaEventResult> {
+        let lat_k = arah_kiblat_dms(21.0, 25.0, 21.02);
+        let lon_k = arah_kiblat_dms(39.0, 49.0, 34.27);
+        let lha_rate = 347.81; // laju rata-rata sudut waktu Bulan (°/hari)
+        let wrap180 = |v: f64| (((v + 180.0) % 360.0) + 360.0) % 360.0 - 180.0;
+        let lha = |mn: &mut MoonFunction, jd: f64| {
+            wrap180(mn.moon_geocentric_greenwich_hour_angle(jd, DYNAMICAL_TIME.delta_t(jd)) + lon_k)
+        };
+
+        let start = JULIAN_DAY.kmjd(1.0, 1.0, f64::from(tahun), 0.0, 0.0);
+        let end = JULIAN_DAY.kmjd(1.0, 1.0, f64::from(tahun + 1), 0.0, 0.0);
+        let mut results: Vec<QiblaEventResult> = Vec::new();
+        // Langkah 1 hari < 1 hari Bulan (24j 50m), jadi tidak ada kulminasi yang terlewat; duplikat dibuang.
+        let mut jd0 = start;
+        while jd0 < end {
+            let mut jd = jd0 - lha(&mut self.mn, jd0) / lha_rate;
+            for _ in 0..4 {
+                jd -= lha(&mut self.mn, jd) / lha_rate;
+            }
+            jd0 += 1.0;
+            if jd < start || jd >= end || results.iter().any(|e| (e.jd - jd).abs() < 0.5) {
+                continue;
+            }
+            let dm = self.mn.moon_geocentric_declination(jd, DYNAMICAL_TIME.delta_t(jd));
+            let selisih = (dm - lat_k).abs();
+            if selisih <= 0.5 {
+                let jam_des = parse_float(&JULIAN_DAY.jdkm(jd, tm_zn, "JAM DES"));
+                results.push(QiblaEventResult { jd, jam_des, tinggi: 90.0 - selisih, deklinasi: dm });
+            }
+        }
+        results.sort_by(|a, b| a.jd.total_cmp(&b.jd));
         results
     }
 }

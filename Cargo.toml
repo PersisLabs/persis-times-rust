@@ -1,6 +1,6 @@
 [package]
 name = "persis-times"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Hisab PERSIS TIMES: waktu salat, arah kiblat, kalender Hijriah (MABIMS/WH/UQ/KHGT), hisab awal bulan, visibilitas hilal, gerhana. VSOP87D & ELPMPP02, paritas dengan package Dart persis_times."

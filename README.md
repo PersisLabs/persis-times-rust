@@ -61,6 +61,40 @@ di port TypeScript, PHP, Java, dan Go.
 | `solar` | gerhana Matahari | 511 |
 | `extras` | kriteria visibilitas, Kastner, Vincenty, hari raya, fase Bulan | 1.023 |
 
+### Opsi koreksi (opt-in)
+
+Beberapa perilaku Dart 1.0.47 menyimpang dari rujukan ([falak-libs#21](https://github.com/PersisLabs/falak-libs/issues/21),
+[falak-libs#22](https://github.com/PersisLabs/falak-libs/issues/22)). Bawaannya dibiarkan identik dengan aplikasi
+PERSIS TIMES (dan tetap lolos uji paritas); koreksinya bisa dipilih, sama dengan versi TypeScript 0.3.0:
+
+```rust
+use persis_times::{ArahKiblat, DeltaTModel, DynamicalTime, PrayerMethod, QiblaService, R_RATA_RATA_KM};
+
+// ΔT dengan koefisien NASA yang benar + observasi IERS. Berlaku global untuk seluruh library
+// (kalender, hisab, gerhana). Memperbaiki panjang bulan tidak wajar di 1246–1276 H.
+DynamicalTime::set_model(DeltaTModel::Koreksi);
+
+let isna = PrayerMethod::ISLAMIC_SOCIETY_NORTH_AMERICA_15; // ISNA −15°/−15° (entri bawaan tetap −18°/−18°)
+// Jari-jari rata-rata 6.371,0088 km (jarak_qiblat_spherical memakai jari-jari ekuator).
+let jarak = ArahKiblat::default().jarak_qiblat_spherical_rata_rata(106.8456, -6.2088, R_RATA_RATA_KM);
+// Rashdul kiblat Bulan pada kulminasi atas (bawaan: kulminasi bawah, seperti Dart).
+let rashdul = QiblaService::default().get_rashdul_bulan_range_opsi(2026, 2026, 7.0, true);
+// HisabAwalBulanService.hitung_opsi(..., koreksi_true = true): longitude_true/latitude_true Bulan bernilai geometris.
+
+DynamicalTime::set_model(DeltaTModel::Persis); // kembali ke bawaan
+```
+
+| Opsi | Bawaan (Dart) | Koreksi |
+|---|---|---|
+| `DynamicalTime::set_model(DeltaTModel::Koreksi)` | salah ketik koefisien di 1800–1860, 1860–1900, 1900–1920, 1986–2005 | koefisien Espenak–Meeus NASA + tabel IERS 1973–2027, disambung bertahap ke polinomial sampai 2050 |
+| `PrayerMethod::ISLAMIC_SOCIETY_NORTH_AMERICA_15` | ISNA −18°/−18° | ISNA −15°/−15° (tidak masuk `PREDEFINED`) |
+| `HisabAwalBulanService::hitung_opsi(..., true)` | `longitude_true`/`latitude_true` Bulan = nilai apparent | nilai geometris tanpa nutasi |
+| `ArahKiblat::jarak_qiblat_spherical_rata_rata` | jari-jari ekuator 6.378,137 km | jari-jari rata-rata (bawaan `R_RATA_RATA_KM`) |
+| `ArahKiblat::rashdul_qiblat_bulan_opsi`, `QiblaService::get_rashdul_bulan_range_opsi` | kulminasi bawah (12 jam terlalu awal) | kulminasi atas (iterasi Newton pada sudut waktu Bulan) |
+
+Model ΔT disimpan global per proses (aman lintas thread); `DynamicalTime::delta_t_koreksi(jd)` memberi ΔT model
+koreksi tanpa mengubah model aktif.
+
 ## Konvensi
 
 - Satu crate `persis_times`. Nama tipe **sama dengan versi Dart/TypeScript/Go** (`SalatService`, `JulianDay`,
